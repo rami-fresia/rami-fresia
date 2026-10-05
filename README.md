@@ -1,26 +1,31 @@
 <h1 align="center">Ramiro Fresia</h1>
 
 <p align="center">
-  <strong>Infraestructura & Automatización · Linux · Docker · Redes (CCNA en preparación)</strong>
+  <strong>Infraestructura · Automatización · Linux · Docker · Redes (CCNA en preparación)</strong>
 </p>
 
-Estudiante de Tecnicatura Universitaria en Telecomunicaciones (UTN) y administrador de infraestructura en producción, basado en Leones, Córdoba, Argentina. Administro servidores Linux, contenedores Docker y automatizaciones que corren solas todos los días para una agencia con más de 30 cuentas de clientes activas. Buscando mi primer rol formal en Soporte IT, Infraestructura o Redes.
+Estudiante de Tecnicatura Universitaria en Telecomunicaciones (UTN) y administrador de infraestructura en producción, basado en Leones, Córdoba, Argentina. Administro servidores Linux, contenedores Docker y automatizaciones que corren solas todos los días para una agencia de marketing con unos 30 clientes activos. Buscando mi primer rol formal en Soporte IT, Infraestructura o Redes.
 
 ## Rol actual
 
-### Berta — Infraestructura y Automatización
+### Berta: Infraestructura y Automatización
 *Enero 2026 – Actual*
 
-- Administro un servidor VPS (Linux Ubuntu, Docker, EasyPanel) con servicios en producción para más de 30 cuentas de clientes.
-- Diagnostico y resuelvo incidentes: restauré el servicio tras una caída total por presión de memoria y solucioné fallos recurrentes de DNS.
-- Gestiono una base de datos PostgreSQL (Supabase autoalojada) y documento la infraestructura del equipo.
-- Diseño e implemento automatizaciones e integraciones de APIs con n8n (Zoho Books, Meta Graph API, WhatsApp), reduciendo tareas manuales del equipo.
+- Administro un VPS en producción (Ubuntu, Docker, EasyPanel) con más de 100 días de uptime continuo y 18 workflows activos.
+- Diseñé las automatizaciones de facturación, cobranza e informes de la agencia: unos 29 remitos y más de 130 mensajes de WhatsApp por mes sin intervención manual, que liberan alrededor de 6 h mensuales (más de 70 h al año) del área administrativa.
+- Migré la mensajería de una integración no oficial a la WhatsApp Business API oficial después de diagnosticar una restricción del número: desde entonces, 0 mensajes fallidos.
+- Audité y aseguré la base de datos de métricas (rotación de secretos, Row Level Security) y armé backups diarios a un storage externo.
+- Resolví incidentes en producción: caída total por presión de memoria y fallos recurrentes de DNS.
 
 ## Proyectos
 
-- **[automatizacion-remitos](https://github.com/rami-fresia/automatizacion-remitos)** — Pipeline n8n + Google Sheets + Zoho Books que genera remitos automáticamente, eliminando la carga manual mensual.
-- **[automatizacion-cobranzas-whatsapp](https://github.com/rami-fresia/automatizacion-cobranzas-whatsapp)** — Recordatorios de cobranza automatizados por WhatsApp con n8n, Zoho Invoice y Evolution API.
-- **[instagram-metrics](https://github.com/rami-fresia/instagram-metrics)** — Pipeline de métricas de Instagram: n8n + Supabase + Next.js + Meta Graph API, corriendo 24/7.
+| Proyecto | Qué es | Impacto |
+|----------|--------|---------|
+| [production-vps-infrastructure](https://github.com/rami-fresia/production-vps-infrastructure) | Infraestructura del servidor: Docker, n8n, Supabase, backups y seguridad | Base de todo lo demás, más de 100 días de uptime |
+| [automatizacion-remitos](https://github.com/rami-fresia/automatizacion-remitos) | n8n + Google Sheets + Zoho Books API | ~29 remitos por mes, 0 duplicados |
+| [automatizacion-cobranzas-whatsapp](https://github.com/rami-fresia/automatizacion-cobranzas-whatsapp) | n8n + Zoho Books + WhatsApp Business API (YCloud) | ~115 recordatorios por mes, 0 fallidos |
+| [instagram-metrics](https://github.com/rami-fresia/instagram-metrics) | n8n + Meta Graph API + Supabase + dashboard React | 24 cuentas sincronizadas a diario |
+| [ccna-labs](https://github.com/rami-fresia/ccna-labs) | Bitácora de labs de Packet Tracer | Preparación CCNA 200-301 |
 
 ## Stack técnico
 
@@ -32,6 +37,7 @@ Estudiante de Tecnicatura Universitaria en Telecomunicaciones (UTN) y administra
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/EasyPanel-1F2937?style=for-the-badge" alt="EasyPanel" />
   <img src="https://img.shields.io/badge/VPS%20(Contabo)-1F2937?style=for-the-badge" alt="VPS Contabo" />
+  <img src="https://img.shields.io/badge/Backblaze%20B2-E21E29?style=for-the-badge&logo=backblaze&logoColor=white" alt="Backblaze B2" />
 </p>
 
 **Redes**
@@ -49,6 +55,7 @@ Estudiante de Tecnicatura Universitaria en Telecomunicaciones (UTN) y administra
   <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" />
   <img src="https://img.shields.io/badge/REST%20APIs-6F42C1?style=for-the-badge" alt="REST APIs" />
   <img src="https://img.shields.io/badge/Webhooks-6F42C1?style=for-the-badge" alt="Webhooks" />
+  <img src="https://img.shields.io/badge/WhatsApp%20Business%20API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Business API" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
 </p>
 
@@ -64,8 +71,8 @@ Estudiante de Tecnicatura Universitaria en Telecomunicaciones (UTN) y administra
 
 ## Formación
 
-- **Tecnicatura Universitaria en Telecomunicaciones**, UTN (Buenos Aires, virtual) — en curso
-- **Cisco Certified Network Associate (CCNA)** — en preparación
+- **Tecnicatura Universitaria en Telecomunicaciones**, UTN (Buenos Aires, virtual): en curso
+- **Cisco Certified Network Associate (CCNA)**: en preparación
 
 <h2 align="center">Contacto</h2>
 
