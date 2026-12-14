@@ -25,8 +25,8 @@ Administro la infraestructura en producción de una agencia de marketing con uno
 - **Automatización de procesos administrativos:** diseñé y mantengo los workflows de facturación y cobranza. Generan ~29 remitos por mes en Zoho Books y mandan ~115 recordatorios de cobranza por WhatsApp, con 0 duplicados y 0 mensajes fallidos. Liberan unas 6 h por mes del área administrativa.
 - **Migración a la API oficial de WhatsApp:** diagnostiqué la restricción del número causada por una integración no oficial (Evolution API) y migré el envío a la WhatsApp Business Cloud API con plantillas aprobadas por Meta.
 - **Seguridad de bases de datos:** en una auditoría encontré un Supabase con el secreto JWT de demo y sin Row Level Security, que exponía tokens de acceso. Roté secretos y keys, activé RLS en 15 tablas y verifiqué los permisos.
-- **Backups:** armé respaldos diarios automáticos de las bases a un storage externo (Backblaze B2) con rclone y cron, separados del proveedor de hosting.
-- **Incidentes en producción:** resolví una caída total por presión de memoria (con recuperación de PostgreSQL sin pérdida de datos) y fallos recurrentes de DNS.
+- **Backups y seguridad:** respaldos diarios de las bases con scripts propios (bash + cron + rclone) que verifican cada copia y la suben **cifrada** a un storage externo (Backblaze B2). Hice una auditoría del servidor: verifiqué el firewall frente a Docker, di de baja servicios sin uso y documenté cada medida con el comando que la comprueba.
+- **Incidentes en producción:** resolví una caída total por presión de memoria (con recuperación de PostgreSQL sin pérdida de datos).
 
 ---
 
@@ -35,16 +35,15 @@ Administro la infraestructura en producción de una agencia de marketing con uno
 | Proyecto | Qué es | Stack | Resultado |
 |----------|--------|-------|-----------|
 | [production-vps-infrastructure](https://github.com/rami-fresia/production-vps-infrastructure) | Infraestructura del servidor de producción: arquitectura, backups, seguridad e incidentes | Ubuntu · Docker · EasyPanel · Traefik · rclone | Base de todas las automatizaciones |
-| [automatizacion-remitos](https://github.com/rami-fresia/automatizacion-remitos) | Generación mensual de remitos con candado anti-duplicado | n8n · Zoho Books API · Google Sheets · JS | ~29 remitos/mes, 0 duplicados |
-| [automatizacion-cobranzas-whatsapp](https://github.com/rami-fresia/automatizacion-cobranzas-whatsapp) | Secuencia de recordatorios de cobro con el PDF del remito | n8n · Zoho Books · WhatsApp Cloud API (YCloud) | ~115 mensajes/mes, 0 fallidos |
-| [instagram-metrics](https://github.com/rami-fresia/instagram-metrics) | Pipeline de métricas e informe online por cliente | n8n · Meta Graph API · Supabase · React | 24 cuentas sincronizadas a diario |
-| [ccna-labs](https://github.com/rami-fresia/ccna-labs) | Bitácora de labs de Packet Tracer (predicción → verificación → conclusión) | Cisco IOS · Packet Tracer | Preparación CCNA 200-301 |
+| [automatizacion-remitos](https://github.com/rami-fresia/automatizacion-remitos) | Generación mensual de remitos con candado anti-duplicado · workflow, código y tests | n8n · Zoho Books API · Google Sheets · JS | ~29 remitos/mes, 0 duplicados |
+| [automatizacion-cobranzas-whatsapp](https://github.com/rami-fresia/automatizacion-cobranzas-whatsapp) | Secuencia de recordatorios de cobro con el PDF del remito · workflow, código y tests | n8n · Zoho Books · WhatsApp Cloud API (YCloud) | ~115 mensajes/mes, 0 fallidos |
+| [instagram-metrics](https://github.com/rami-fresia/instagram-metrics) | Pipeline de métricas, monitoreo propio e informe online por cliente · workflows, código y tests | n8n · Meta Graph API · Supabase · React | 24 cuentas sincronizadas a diario |
 
 ---
 
 ## En qué estoy ahora
 
-- **CCNA 200-301:** curso de Jeremy's IT Lab y simulacros con Boson ExSim. Examen previsto para principios de 2027. Documento los labs en [ccna-labs](https://github.com/rami-fresia/ccna-labs).
+- **CCNA 200-301:** curso de Jeremy's IT Lab y simulacros con Boson ExSim. Examen previsto para principios de 2027.
 - **Homelab:** convertí una notebook vieja en un servidor Linux para practicar administración de sistemas fuera de producción. Lo próximo: un NOC con Zabbix y Uptime Kuma.
 
 ---
